@@ -125,6 +125,7 @@ agent's identity filled in:
 ```bash
 mempalace rules --host mac --harness claude --project myapp >> ~/.claude/CLAUDE.md
 # 3-tool server: add --mcp light
+# memory rules only, coordination rules as a skill: add --coordination skill
 ```
 
 The output is wrapped in `<!-- mempalace-shared-brain:start/end -->`
@@ -554,6 +555,11 @@ Two steps per machine:
      ]
    }
    ```
+
+   To keep the token out of `peers.json`, give `token_file` instead of
+   `token`: the path of a file holding it, read on every sync, so a rotated
+   file takes effect without a restart. A relative path is resolved against
+   the palace directory that holds `peers.json`. Setting both is refused.
 
    The hub's background loop picks up `peers.json` changes within one sync
    cycle — events and artifacts converge every `MEMPALACE_SYNC_INTERVAL`
